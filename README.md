@@ -4,8 +4,18 @@
 自动完成 **车道线 / 交通标志 / 信号灯 / 路侧设施 / 动态障碍** 识别与时序变化提取，
 输出 **SHP 与 File GDB**。输入输出坐标系不写死，成果 CRS 跟随主输入并可覆盖。
 
-当前版本 **v0.6.2**，安装包见
-[GitHub Releases](https://github.com/huyang-jiemo/ai_vision_tool/releases/latest)。
+当前版本 **v0.6.5**，安装包见
+[GitHub Releases](https://github.com/huyang-jiemo/ai_vision_tool_new/releases/latest)。
+
+## 近期更新（v0.6.5）
+- **“影像识别提取”合并车载能力**：菜单更名为“影像识别提取”，屏蔽原“车载影像提取”
+  入口；选择的目录同时含图片与轨迹时，输出 `<目录名>_output/images_direct`
+  标注成果与 `<目录名>_output/shp` 矢量成果。
+- **数据集模式 SHP**：六类目标点、车道线与多期次变化按期次导出 SHP（属性与车载
+  提取一致）；成果 CRS 默认跟随位姿（EPSG:4326），`DIST/AVGDIST` 为米。
+- **车载鱼眼影像适配**：按 EXIF 方向换算相机内参，对参与地理参考的稀疏点做鱼眼
+  去畸变；自车车顶/行李架区域不再被误识别为车道线，也不会在地平线附近投出数
+  百米/数公里的异常落点。
 
 ## 近期更新（v0.6.2）
 - **缺坐标系不再要求填写**：矢量缺少 CRS 时按“同数据集其他图层 → 与主输入范围重合
