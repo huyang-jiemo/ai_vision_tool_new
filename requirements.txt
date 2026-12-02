@@ -1,0 +1,15 @@
+# 运行时依赖（打包进 .app/.exe，目标机零安装）
+opencv-python-headless
+numpy>=1.24,<2.0
+# Windows 用 DirectML 版：自动走任意 DX12 GPU（NVIDIA/AMD/Intel），
+# 无可用 GPU 时 ORT 自动回退 CPU；macOS 用标准版（含 CoreML）。
+onnxruntime; sys_platform != "win32"
+onnxruntime-directml; sys_platform == "win32"
+Pillow
+shapely
+pyshp
+pywebview>=4.4
+pyogrio>=0.7
+geopandas
+rasterio>=1.3
+pyproj>=3.4
