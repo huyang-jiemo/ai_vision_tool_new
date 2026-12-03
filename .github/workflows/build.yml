@@ -55,12 +55,26 @@ jobs:
           test -f "$recog"
           cat "$recog"
           grep -q '^PASS ' "$recog"
-      - name: Package .app
-        run: ditto -c -k --sequesterRsrc dist/AIVisionTool.app AIVisionTool-macOS-arm64.zip
+      # GitHub Release 不能直接上传 .app 目录，macOS 标准做法是封装成 DMG：
+      # 用户下载后双击挂载，把 AIVisionTool.app 拖进“应用程序”即可运行，
+      # 不再需要先解压 zip（解压后还多一层同名文件夹）。
+      - name: Package .dmg
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/avt_dmg"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          # ditto 保留 .app 的扩展属性与 ad-hoc 代码签名。
+          ditto dist/AIVisionTool.app "$STAGE/AIVisionTool.app"
+          ln -s /Applications "$STAGE/Applications"
+          hdiutil create -volname "AIVisionTool" -srcfolder "$STAGE" \
+            -fs HFS+ -format UDZO -ov AIVisionTool-macOS-arm64.dmg
+          hdiutil verify AIVisionTool-macOS-arm64.dmg
+          ls -lh AIVisionTool-macOS-arm64.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: macOS-arm64
-          path: AIVisionTool-macOS-arm64.zip
+          path: AIVisionTool-macOS-arm64.dmg
           retention-days: 7   # 自动过期，避免长期占用账号 500MB 制品配额
 
   build-windows:
@@ -292,9 +306,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           merge-multiple: true
+      # 发布前统一重算校验和，确保 macOS DMG 与 Windows exe 都被覆盖。
+      - name: Generate SHA256SUMS
+        run: |
+          sha256sum AIVisionTool-macOS-arm64.dmg AIVisionTool-Windows-x64.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            AIVisionTool-macOS-arm64.zip
+            AIVisionTool-macOS-arm64.dmg
             AIVisionTool-Windows-x64.exe
             SHA256SUMS.txt

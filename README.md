@@ -4,8 +4,12 @@
 自动完成 **车道线 / 交通标志 / 信号灯 / 路侧设施 / 动态障碍** 识别与时序变化提取，
 输出 **SHP 与 File GDB**。输入输出坐标系不写死，成果 CRS 跟随主输入并可覆盖。
 
-当前版本 **v0.6.5**，安装包见
+当前版本 **v0.6.6**，安装包见
 [GitHub Releases](https://github.com/huyang-jiemo/ai_vision_tool_new/releases/latest)。
+
+## 近期更新（v0.6.6）
+- **macOS 改为 DMG 分发**：Release 直接提供 `AIVisionTool-macOS-arm64.dmg`，
+  双击挂载后把 `AIVisionTool.app` 拖入“应用程序”即可运行，不再需要先解压 zip。
 
 ## 近期更新（v0.6.5）
 - **“影像识别提取”合并车载能力**：菜单更名为“影像识别提取”，屏蔽原“车载影像提取”
@@ -126,7 +130,7 @@
 - 原生桌面应用（macOS `.app` / Windows `.exe`），双击即用，目标机无需装 Python / torch / GDAL。
 - 零训练：随包权重直接推理。影像识别页使用 YOLOv5s_road + CLRNet，
   其余车载/正射流水线仍使用 YOLO11n（COCO）+ 传统 CV 车道线。
-- 无签名：macOS 允许 Gatekeeper「仍要打开」。
+- 无签名：macOS 首次打开需在「系统设置 → 隐私与安全性」选择「仍要打开」。
 
 ## 快速开始（开发）
 ```bash
@@ -146,7 +150,8 @@ pyinstaller build.spec --noconfirm
 ```
 
 产物：
-- macOS：`dist/AIVisionTool.app`（交付包用 `ditto -c -k --sequesterRsrc` 压成 zip）
+- macOS：`dist/AIVisionTool.app`（交付包封装为 `AIVisionTool-macOS-arm64.dmg`，
+  双击挂载后拖入“应用程序”）
 - Windows：`dist/AIVisionTool/AIVisionTool.exe`（onedir 布局，中间产物）
 
 ### Windows 单文件交付（推荐）
